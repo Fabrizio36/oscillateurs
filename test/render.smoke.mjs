@@ -171,6 +171,44 @@ test('pendule v = 0 : zéro flèche verte', () => {
   assertEq(countColor(svg, COLORS.v), 0);
 });
 
+test('pendule v>0 : flèche verte au-dessus de la bobine (pas de chevauchement F)', () => {
+  const svg = makeSvg();
+  renderPendulum(svg, { L: 1.0, theta: rad(30), v: 1 });
+  const bob = bobOf(svg, 252.5, 130.93);
+  assert(bob, 'bobine (252.5, 130.93)');
+  const lines = linesOf(svg, COLORS.v);
+  assert(lines.length >= 1, 'flèche verte présente');
+  assert(n(lines[0], 'y1') < n(bob, 'cy') - 5,
+    `v au-dessus de la bobine (y1=${lines[0].attributes.y1} < cy−5)`);
+});
+
+test('pendule θ=+30° v=0 : flèche rouge F vers l\'équilibre (gauche), sous la bobine', () => {
+  const svg = makeSvg();
+  renderPendulum(svg, { L: 1.0, theta: rad(30), v: 0 });
+  const bob = bobOf(svg, 252.5, 130.93);
+  assert(bob, 'bobine (252.5, 130.93)');
+  const lines = linesOf(svg, COLORS.f);
+  assert(lines.length >= 1, 'flèche rouge présente');
+  assert(n(lines[0], 'x2') < n(lines[0], 'x1'), 'F : rappel vers l\'équilibre (à gauche)');
+  assert(n(lines[0], 'y1') > n(bob, 'cy') + 5,
+    `F sous la bobine (y1=${lines[0].attributes.y1} > cy+5)`);
+  assertEq(countColor(svg, COLORS.v), 0, 'pas de flèche verte (v = 0)');
+});
+
+test('pendule θ=0 : zéro flèche rouge F', () => {
+  const svg = makeSvg();
+  renderPendulum(svg, { L: 1.0, theta: 0, v: 0 });
+  assertEq(countColor(svg, COLORS.f), 0);
+});
+
+test('pendule θ=15° : arc orange (couleur Ep, B8)', () => {
+  const svg = makeSvg();
+  renderPendulum(svg, { L: 1.0, theta: rad(15), v: 0 });
+  const arc = find(svg, 'path');
+  assert(arc, 'arc (path)');
+  assertEq(attr(arc, 'stroke'), COLORS.ep, 'couleur Ep (B8)');
+});
+
 // ---------- Ressort : masse et ressort (bornes du brief) ------------
 test('ressort x=0 m=0,5 : masse centrée sur 240, taille ≈ 34,11, ressort depuis le mur (40,150)', () => {
   const svg = makeSvg();
@@ -183,6 +221,15 @@ test('ressort x=0 m=0,5 : masse centrée sur 240, taille ≈ 34,11, ressort depu
   const p = springPath(svg);
   assert(p, 'ressort (path)');
   assert(attr(p, 'd').trim().startsWith('M 40 150'), 'ressort part du mur (40,150)');
+});
+
+test('ressort : hachures du mur (traits diagonaux partant de x = 40)', () => {
+  const svg = makeSvg();
+  renderSpring(svg, { x: 0, A: 0.15, v: 0, F: 0, m: 0.5 });
+  const hatches = findAll(svg, 'line').filter((l) =>
+    n(l, 'x1') === 40 && n(l, 'x2') < 40
+    && n(l, 'y1') >= 110 && n(l, 'y1') <= 190);
+  assert(hatches.length >= 3, `hachures présentes (${hatches.length})`);
 });
 
 test('ressort x=+0,25 (max) : centre de la masse à 360', () => {
@@ -232,12 +279,14 @@ test('ressort : étiquette « x = 0,15 m » pour x = 0,15 (fmt + t(unit.m))', ()
 });
 
 // ---------- Ressort : flèches v (verte) et F (rouge) -----------------
-test('ressort v>0 : flèche verte au-dessus de la masse, vers la droite', () => {
+test('ressort v>0 : flèche verte au-dessus de la masse (haut − 8 px), vers la droite', () => {
   const svg = makeSvg();
   renderSpring(svg, { x: 0, A: 0.15, v: 1, F: 0, m: 0.5 });
+  const top = n(massRect(svg), 'y');
   const lines = linesOf(svg, COLORS.v);
   assert(lines.length >= 1, 'flèche verte présente');
   assert(n(lines[0], 'x2') > n(lines[0], 'x1'), 'v > 0 → vers la droite');
+  assertClose(n(lines[0], 'y1'), top - 8, 0.01, `au-dessus de la masse (y1=${lines[0].attributes.y1}, haut=${top})`);
 });
 
 test('ressort v<0 : flèche verte vers la gauche', () => {
@@ -255,12 +304,15 @@ test('ressort v=0 et F=0 : zéro flèche verte ni rouge', () => {
   assertEq(countColor(svg, COLORS.f), 0, 'pas de rouge');
 });
 
-test('ressort F>0 (masse déplacée à gauche) : flèche rouge vers la droite (rappel)', () => {
+test('ressort F>0 (masse déplacée à gauche) : flèche rouge vers la droite (rappel), sous la masse (bas + 10 px)', () => {
   const svg = makeSvg();
   renderSpring(svg, { x: -0.25, A: 0.25, v: 0, F: 2.5, m: 0.5 });
+  const r = massRect(svg);
+  const bottom = n(r, 'y') + n(r, 'height');
   const lines = linesOf(svg, COLORS.f);
   assert(lines.length >= 1, 'flèche rouge présente');
   assert(n(lines[0], 'x2') > n(lines[0], 'x1'), 'F > 0 → vers la droite');
+  assertClose(n(lines[0], 'y1'), bottom + 10, 0.01, `sous la masse (y1=${lines[0].attributes.y1}, bas=${bottom})`);
 });
 
 test('ressort F<0 (masse déplacée à droite) : flèche rouge vers la gauche (rappel)', () => {

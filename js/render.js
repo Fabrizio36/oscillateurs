@@ -116,21 +116,26 @@ export function renderPendulum(svg, { L, theta, v }) {
   // Bobine
   svg.appendChild(el('circle', { cx: r2(bx), cy: r2(by), r: 14, fill: '#1c1c1e', stroke: '#000' }));
 
-  // Flèche verte v (B8) : tangente à la trajectoire, sens = signe de v
+  // Flèche verte v (B8) : tangente à la trajectoire, sens = signe de v.
+  // Décalée 8 px radialement vers le pivot (revue T5, Minor 3)
+  // pour ne pas chevaucher la flèche F.
   if (Math.abs(v) > 1e-9) {
     const len = Math.min(60, 30 * Math.abs(v));
     const d = Math.sign(v);
     const ux = d * Math.cos(theta), uy = -d * Math.sin(theta);
-    arrow(svg, bx, by, bx + ux * len, by + uy * len, COLORS.v);
+    const ox = -8 * Math.sin(theta), oy = -8 * Math.cos(theta);
+    arrow(svg, bx + ox, by + oy, bx + ox + ux * len, by + oy + uy * len, COLORS.v);
   }
 
   // Flèche rouge F (B8) : tangente, rappel vers l'équilibre (sens = −sign θ).
   // Longueur 60·|sin θ| px (ruling B « direction seule ») ; θ = 0 → aucune.
+  // Décalée 8 px radialement vers l'extérieur (revue T5, Minor 3).
   if (Math.abs(theta) > 1e-9) {
     const len = 60 * Math.abs(Math.sin(theta));
     const d = -Math.sign(theta);
     const ux = d * Math.cos(theta), uy = -d * Math.sin(theta);
-    arrow(svg, bx, by, bx + ux * len, by + uy * len, COLORS.f);
+    const ox = 8 * Math.sin(theta), oy = 8 * Math.cos(theta);
+    arrow(svg, bx + ox, by + oy, bx + ox + ux * len, by + oy + uy * len, COLORS.f);
   }
 }
 
@@ -151,8 +156,11 @@ export function renderSpring(svg, { x, A, v, F, m }) {
   const size = 24 + ((m - 0.1) / 1.9) * 48;
   const left = cx - size / 2;
 
-  // Mur (x = 40)
+  // Mur (x = 40) + hachures diagonales (revue T5, Minor 1)
   svg.appendChild(el('line', { x1: 40, y1: 110, x2: 40, y2: 190, stroke: '#555', 'stroke-width': 5 }));
+  for (let y = 115; y <= 175; y += 20) {
+    svg.appendChild(el('line', { x1: 40, y1: y, x2: 30, y2: y + 10, stroke: '#555', 'stroke-width': 2 }));
+  }
   // Position d'équilibre (pointillés)
   svg.appendChild(el('line', { x1: X0, y1: 122, x2: X0, y2: 178, stroke: '#aeaeb2', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }));
 
