@@ -242,12 +242,14 @@ test('play : onPlay(true)+aria-pressed="true" → onPlay(false)+aria-pressed="fa
   assertEq(span.attributes['data-i18n'], 'pause', 'libellé → pause');
   assertEq(span.textContent, t('pause'), 'textContent = t("pause")');
   assertEq(svg.children.length, 2, 'icône pause (2 barres)');
+  assertEq(svg.children.map((c) => c.tagName).join(','), 'rect,rect', 'icône pause = 2 <rect>');
   fire(play, 'click');
   assertEq(JSON.stringify(calls.play), JSON.stringify([true, false]), 'onPlay(false)');
   assertEq(play.attributes['aria-pressed'], 'false', 'aria-pressed="false"');
   assertEq(span.attributes['data-i18n'], 'play', 'libellé → play');
   assertEq(span.textContent, t('play'), 'textContent = t("play")');
   assertEq(svg.children.length, 1, 'icône play (1 triangle)');
+  assertEq(svg.children.map((c) => c.tagName).join(','), 'polygon', 'icône play = 1 <polygon>');
 });
 
 // ---------- 7. Position ------------------------------------------------------
