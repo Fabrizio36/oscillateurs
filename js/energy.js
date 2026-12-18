@@ -9,7 +9,7 @@
 // Partie pure (barPercents, vMaxPend, vMaxSpring) : testée Node
 // (test/energy.test.mjs). Rendu DOM (renderEnergy, renderEquations) :
 // testé navigateur en Tâche 12.
-import { G, rad, pendOmega, pendPeriod, springOmega, springPeriod } from './physics.js';
+import { G, rad, pendOmega, pendPeriod, springOmega, springPeriod, pendEnergy, springEnergy } from './physics.js';
 import { t, fmt, fmtE } from './i18n.js';
 import { COLORS } from './render.js';
 
@@ -77,8 +77,8 @@ export function renderEquations(box, type, params) {
     ? vMaxPend({ L: params.L, theta0: params.theta0 })
     : vMaxSpring(params.k, params.m, params.A);
   const E = isPend
-    ? params.m * G * params.L * (1 - Math.cos(rad(params.theta0))) // = pendEnergy(...).E
-    : 0.5 * params.k * params.A * params.A;                        // = springEnergy(...).E
+    ? pendEnergy({ L: params.L, m: params.m, theta0: params.theta0, theta: rad(params.theta0) }).E
+    : springEnergy({ k: params.k, A: params.A, x: params.A }).E;
   const amp = isPend ? `${fmt(params.theta0)}°` : `${fmt(params.A)} m`;
   const eq = isPend ? `θ(t) = ${amp} · cos(${fmt(w)}·t)` : `x(t) = ${amp} · cos(${fmt(w)}·t)`;
   for (const line of [eq, `T = ${fmt(T)} s`, `v_max = ${fmt(vMax)} m/s`, `E = ${fmtE(E)}`]) {
