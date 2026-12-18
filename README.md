@@ -63,7 +63,7 @@ PWA : `manifest.webmanifest` + `sw.js` (cache `oscillateurs-v11`).
 
 ## Budget & performance
 
-- Total des assets PWA **≈ 55 Ko** mesurés (aucun > 3,3 Ko, tous les PNG ≤ 20 Ko).
+- Total des assets PWA **≈ 58 Ko** mesurés (le plus gros fichier : `app.js` ≈ 11,7 Ko ; tous les PNG ≤ 20 Ko).
 - **A3** : aucune ressource distante au chargement → l'app fonctionne hors ligne après la première visite.
 - **A4** (fluidité ≥ 30 i/s sur Chromebook d'entrée de gamme) :
 
