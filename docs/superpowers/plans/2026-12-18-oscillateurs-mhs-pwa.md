@@ -188,7 +188,9 @@ main { max-width:1080px; margin:0 auto; padding:12px 16px 48px }
 
 ## Task 3 — Moteur physique pur (TDD, testé sous Node)
 
-**Fichiers :** `test/_harness.mjs`, `test/physics.test.mjs`, `js/physics.js`.
+**Fichiers :** `test/_harness.mjs`, `test/physics.test.mjs`, `js/physics.js`, **+ `package.json`** (ratifié, voir R8).
+
+> **Ratification R8 — `package.json` requis.** Sans `{"type":"module"}`, Node 18.17.1 charge `js/physics.js` (ESM `.js`) en CommonJS → `node test/physics.test.mjs` échoue (`SyntaxError: Named export 'DEFAULTS' not found`). C'est le fichier minimal toléré : 3 lignes, 0 dépendance, 0 script. Inerte pour la PWA (non servi, non référencé par le navigateur) et **exclu du pré-cache SW**. Ne pas le ré-flagger en revue.
 
 **Étapes TDD :** 1) écrire le mini-runner ; 2) écrire `test/physics.test.mjs` **en entier** ; 3) `node test/physics.test.mjs` → échec (pas de `physics.js`) ; 4) implémenter `js/physics.js` ; 5) → tout vert ; 6) commit.
 
@@ -258,7 +260,7 @@ export function parseAndClamp(raw, { min, max }) {
 **Note physique (contrat pédagogique)** : l'énergie du pendule est calculée avec le potentiel réel `mgL(1 − cos θ)` et **Éc = E_tot − Ep** : la somme Éc + Ep est alors **exactement** constante dans l'app (message « conservation de l'énergie »), même aux bords 5°/75° (B4). L'équation affichée reste la MHS θ(t) = θ₀·cos(ωt) (modèle enseigné, D5).
 
 **Tests** `test/physics.test.mjs` (extraits obligatoires) :
-- `pendPeriod(1)` ≈ 2,0061 s ; `springPeriod(10, 0.5)` ≈ 1,4046 s (tol 1e-4).
+- `pendPeriod(1)` ≈ 2,0061 s ; `springPeriod(10, 0.5)` ≈ 1,40496 s (tol 1e-4). — **Ratification R9** : la valeur initiale « 1,4046 » était une coquille (hors de sa propre tolérance) ; la vraie valeur est `2π·√(0,5/10) = 1,4049630… s`. Le test est ancré à la valeur correcte.
 - `pendState(0, …)` → θ = rad(30), v = 0 ; à t = T/4 → θ ≈ 0 et v ≈ −θ₀·ω.
 - **Conservation (contrat)** : pour t ∈ {0, T/8, T/4, 3T/8, T/2}, `Ec + Ep === E` (tol 1e-9), pendule ET ressort.
 - Ressort en x = 0 → Ep = 0, Ec = E, F = 0 ; en x = +A → Ep = E, Ec = 0, F = −kA.
