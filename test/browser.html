@@ -6,6 +6,19 @@
 </head>
 <body>
   <div id="results"></div>
+  <script>
+    // Filet de sécurité (Minor 1, revue T12) : si le module échoue à se charger
+    // (import cassé) ou lève une exception avant finish(), #results resterait
+    // vide. L'événement load passe toujours (même si un script échoue) et après
+    // l'exécution des modules : si finish() n'a rien écrit, on affiche un
+    // échec explicite dans le DOM. Ne s'exécute que si les tests sont absents.
+    window.addEventListener('load', function () {
+      var el = document.getElementById('results');
+      if (el && !el.textContent) {
+        el.textContent = 'ÉCHEC : résultats absents (chargement des modules ou exception avant finish)';
+      }
+    });
+  </script>
   <script type="module" src="./browser.mjs"></script>
 </body>
 </html>
