@@ -3,9 +3,9 @@
 // Règle de version : tout changement d'asset (ajout/modification de fichier)
 // → incrémenter CACHE (v2, v3, …) au prochain déploiement.
 
-const CACHE = 'oscillateurs-v6';
+const CACHE = 'oscillateurs-v7';
 
-// TOUT l'app à ce stade du projet (T1 → T6). Chaque tâche ultérieure ajoute
+// TOUT l'app à ce stade du projet (T1 → T7). Chaque tâche ultérieure ajoute
 // ses nouveaux assets ici et incrémente CACHE.
 const ASSETS = [
   './',
@@ -16,6 +16,7 @@ const ASSETS = [
   './js/i18n.js',
   './js/render.js',
   './js/energy.js',
+  './js/readout.js',
   './manifest.webmanifest',
   './sw.js',
   './icons/icon-192.png',
