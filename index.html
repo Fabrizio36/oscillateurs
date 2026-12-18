@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oscillateurs MHS & Énergie</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0071e3">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="appbar">
+  <h1 data-i18n="app.title">Oscillateurs MHS & Énergie</h1>
+  <div class="lang" role="group">
+    <button id="lang-fr" class="lang-btn" aria-pressed="true">FR</button>
+    <button id="lang-en" class="lang-btn" aria-pressed="false">EN</button>
+  </div>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" id="tab-pendulum"  aria-selected="true"  data-i18n="tab.pendulum">🕰 Pendule simple</button>
+  <button role="tab" id="tab-spring"    aria-selected="false" data-i18n="tab.spring">🌀 Masse-ressort</button>
+  <button role="tab" id="tab-exercises" aria-selected="false" data-i18n="tab.exercises">📝 Exercices</button>
+</nav>
+<main>
+  <section id="view-pendulum" role="tabpanel" aria-labelledby="tab-pendulum">
+    <div id="ex-banner-pendulum" class="ex-banner" hidden></div>
+    <div class="stage"><svg id="svg-pendulum" viewBox="0 0 400 300" role="img"></svg></div>
+    <p id="readout-pendulum" class="readout" aria-live="polite"></p>
+    <div id="controls-pendulum" class="controls"></div>
+    <div class="transport">
+      <button id="play-pendulum" class="btn transport-btn" aria-pressed="true"></button>
+      <button id="reset-pendulum" class="btn transport-btn" data-i18n="reset">Réinitialiser</button>
+      <label class="pos"><span data-i18n="pos.label">Position</span>
+        <input type="range" id="pos-pendulum" min="0" max="359" step="1" value="0"></label>
+    </div>
+    <div id="energy-pendulum" class="energy"></div>
+    <div id="equations-pendulum" class="equations"></div>
+  </section>
+  <section id="view-spring" role="tabpanel" aria-labelledby="tab-spring" hidden>
+    <div id="ex-banner-spring" class="ex-banner" hidden></div>
+    <div class="stage"><svg id="svg-spring" viewBox="0 0 400 300" role="img"></svg></div>
+    <p id="readout-spring" class="readout" aria-live="polite"></p>
+    <div id="controls-spring" class="controls"></div>
+    <div class="transport">
+      <button id="play-spring" class="btn transport-btn" aria-pressed="true"></button>
+      <button id="reset-spring" class="btn transport-btn" data-i18n="reset">Réinitialiser</button>
+      <label class="pos"><span data-i18n="pos.label">Position</span>
+        <input type="range" id="pos-spring" min="0" max="359" step="1" value="0"></label>
+    </div>
+    <div id="energy-spring" class="energy"></div>
+    <div id="equations-spring" class="equations"></div>
+  </section>
+  <section id="view-exercises" role="tabpanel" aria-labelledby="tab-exercises" hidden>
+    <div id="ex-list" class="ex-list"></div>
+  </section>
+  <section id="corr" class="corr"><div id="corr-table"></div></section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
