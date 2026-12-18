@@ -17,4 +17,8 @@ main { max-width:1080px; margin:0 auto; padding:12px 16px 48px }
 .btn { min-height:44px; min-width:44px; border-radius:10px; border:1px solid var(--line);
        background:#fff; font-size:1rem; cursor:pointer }
 .pos input[type=range] { min-height:44px }
+.param-row { display:flex; align-items:center; gap:12px; min-height:44px }
+.param-row input[type=range] { flex:1; min-height:44px }
+.flash { animation: flash .6s }
+@keyframes flash { 0%,100% { background:transparent } 50% { background:rgba(255,176,32,.35) } }
 [hidden] { display:none !important }
