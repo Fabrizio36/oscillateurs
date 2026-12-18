@@ -22,3 +22,17 @@ main { max-width:1080px; margin:0 auto; padding:12px 16px 48px }
 .flash { animation: flash .6s }
 @keyframes flash { 0%,100% { background:transparent } 50% { background:rgba(255,176,32,.35) } }
 [hidden] { display:none !important }
+/* ── Exercices (T11) ── */
+.ex-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:12px }
+.ex-card { display:flex; flex-direction:column; gap:8px; border:1px solid var(--line);
+          border-radius:10px; padding:12px 16px }
+.ex-card h3 { margin:0; font-size:1rem }
+.ex-card .btn { width:100%; min-height:44px }
+.ex-banner { margin:12px 0; padding:12px 16px; border-radius:10px; border-left:4px solid var(--line) }
+.ex-banner p { margin:0 }
+.ex-banner .ex-result { display:block; margin-top:8px; font-weight:700 }
+.ex-banner.ex-ok { border-left-color:var(--v) } .ex-banner.ex-ok .ex-result { color:var(--v) }
+.ex-banner.ex-ko { border-left-color:var(--f) } .ex-banner.ex-ko .ex-result { color:var(--f) }
+.ex-banner.ex-reflect { border-left-color:var(--ep) } .ex-banner.ex-reflect .ex-result { color:var(--ep) }
+.ex-nav { display:flex; gap:12px }
+.ex-nav .btn { flex:1; min-height:44px }
