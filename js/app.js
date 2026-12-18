@@ -272,7 +272,7 @@ function main() {
       else tSim[key] = tForPos(pos[key], period(key)); // D14 : pas de lecture → t = f(pos)
       if (playing[key] || changed[key]) {
         renderOsc(key);
-        controllers[key].sync();
+        controllers[key].sync(state[key]);
         changed[key] = false;
         if (activeEx && playing[key] && !banners[exStateKey(activeEx)].hidden) {
           refreshResult(); // « à chaque frame si le bandeau est visible et qu'on joue »
