@@ -1,0 +1,6 @@
+# Workspace SDD (briefs, rapports, review packages) — artefacts du workflow, non livrables
+.superpowers/
+
+# OS
+.DS_Store
+Thumbs.db
