@@ -59,7 +59,7 @@ Modules ES dans `js/*` : `physics.js` (formules + bornes/défauts, g = 9,81 m/s�
 
 **2 couches de tests** : fonctions pures en Node (9 suites ci-dessus) + DOM/SVG en navigateur (`test/browser.html`).
 
-PWA : `manifest.webmanifest` + `sw.js` (cache `oscillateurs-v11`).
+PWA : `manifest.webmanifest` + `sw.js` (cache `oscillateurs-v12`).
 
 ## Budget & performance
 
@@ -67,7 +67,7 @@ PWA : `manifest.webmanifest` + `sw.js` (cache `oscillateurs-v11`).
 - **A3** : aucune ressource distante au chargement → l'app fonctionne hors ligne après la première visite.
 - **A4** (fluidité ≥ 30 i/s sur Chromebook d'entrée de gamme) :
 
-— i/s mesuré : … (à compléter après vérification T14)
+— i/s mesuré : **60,5 i/s** (152 images / 2,5 s) via sonde headless Chrome 159 sur **machine de développement** — mesuré sur poste de dev, pas sur Chromebook d'entrée de gamme ; l'objectif est ≥ 30 i/s sur cible.
 
 ## RGPD
 
